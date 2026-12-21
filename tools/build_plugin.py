@@ -84,7 +84,7 @@ def build(out: Path):
     shutil.copytree(KIT, out / "kit", ignore=shutil.ignore_patterns("__pycache__"))
     (out / "README.md").write_text(
         f"# factory plugin {version}\n\nGenerated from `kit/` by `tools/build_plugin.py`; do not edit here.\n"
-        "Install: `/plugin marketplace add <owner>/docs-factory`, then `/plugin install factory@docs-factory`.\n"
+        "Install: `/plugin marketplace add shadmanArko/docs-factory`, then `/plugin install factory@docs-factory`.\n"
         "Start with `/factory:init` in a repository, then `/factory:intake` for new work and `/factory:next` to continue.\n")
 
 

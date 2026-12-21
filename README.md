@@ -73,7 +73,7 @@ approval record, so protect `main` with required reviews.
 **Plugin (one developer, any repository):**
 
 ```text
-/plugin marketplace add <your-github-user>/docs-factory
+/plugin marketplace add shadmanArko/docs-factory
 /plugin install factory@docs-factory
 /factory:init
 ```
