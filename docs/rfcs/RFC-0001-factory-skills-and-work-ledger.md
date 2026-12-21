@@ -2,13 +2,13 @@
 id: RFC-0001
 title: Station skills, work items and handovers for the factory line
 type: rfc
-status: discussion
+status: accepted
 owner: Shadman Arko
 created: 2026-12-21
 last_reviewed: 2026-12-21
 assurance_level: AL1
-approved_by:
-approved_on:
+approved_by: Shadman Arko
+approved_on: 2026-12-21
 supersedes: []
 superseded_by:
 links: []
