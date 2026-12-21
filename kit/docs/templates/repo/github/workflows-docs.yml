@@ -1,0 +1,50 @@
+# kit-owned: docs-factory template
+# Document checks in CI (§14). Cheap checks first.
+name: docs
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"   # weekly: external links and overdue reviews
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # next free IDs and burned numbers come from git history (§5)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Checker tests
+        run: python3 -m unittest discover -s tools/docs -p "test_*.py" -q
+      - name: Document structure
+        run: python3 tools/docs/check_docs.py
+      - name: Templates
+        run: python3 tools/docs/check_docs.py --templates
+      - name: Traceability
+        # Strict from AL2 (§14). Set the repository variable DOCS_TRACE_STRICT to "--strict" once the
+        # repository holds an AL2+ component.
+        run: python3 tools/docs/check_docs.py --trace ${{ vars.DOCS_TRACE_STRICT }}
+      - name: Overdue reviews (warning)
+        run: python3 tools/docs/check_docs.py --due
+      - name: Markdown style
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "**/*.md"
+      - name: Secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  links:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    continue-on-error: true   # reported, never blocking
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress "**/*.md"

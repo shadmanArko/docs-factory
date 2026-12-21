@@ -1,0 +1,16 @@
+{
+  "name": "factory",
+  "version": "2.1.0",
+  "description": "Documentation-first software factory: one skill per station of the factory line (intake, shape, specify, design, decide, plan, build, verify, review, release, operate, learn), handovers between people and agents, and guard hooks that keep approvals with people.",
+  "author": {
+    "name": "Shadman Arko"
+  },
+  "keywords": [
+    "documentation",
+    "sdlc",
+    "spec-driven",
+    "adr",
+    "handover",
+    "docs-as-code"
+  ]
+}

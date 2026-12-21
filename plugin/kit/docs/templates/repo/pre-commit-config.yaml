@@ -1,0 +1,19 @@
+# kit-owned: docs-factory template
+# Document checks before each commit (§14). CI runs the same checks, so a skipped hook is caught.
+repos:
+  - repo: local
+    hooks:
+      - id: check-docs
+        name: document checks (tools/docs/check_docs.py)
+        entry: python3 tools/docs/check_docs.py
+        language: system
+        pass_filenames: false
+        files: ^(docs/|AGENTS\.md|CHANGELOG\.md|README\.md)
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.17.2
+    hooks:
+      - id: markdownlint-cli2
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.0
+    hooks:
+      - id: gitleaks

@@ -1,0 +1,15 @@
+{
+  "name": "docs-factory",
+  "description": "Documentation-first software factory for Claude Code: station skills, handovers and guard hooks",
+  "owner": {
+    "name": "Shadman Arko"
+  },
+  "plugins": [
+    {
+      "name": "factory",
+      "source": "./plugin",
+      "description": "Documentation-first software factory skills and guard hooks",
+      "version": "2.1.0"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+// kit-owned: docs-factory
+// Markdown style rules (§14). Long lines are allowed: tables and links are easier to review unwrapped.
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD025": { "front_matter_title": "" },
+    "MD060": false,
+    "MD033": false,
+    "MD041": false
+  },
+  "ignores": ["node_modules/**", "docs/templates/**", ".agents/**", ".claude/**"]
+}
