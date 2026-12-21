@@ -68,6 +68,8 @@ type the ID. It refuses inside an agent session; the guard hooks also block agen
 accepted ADR or the gate log, from changing kit-owned files, and from `--no-verify`. The merged pull request stays the
 approval record, so protect `main` with required reviews.
 
+New to it? Start with the one-page [team cheat sheet](CHEATSHEET.md).
+
 ## Install
 
 ### Easiest: paste one prompt into Claude Code (one-time, about two minutes)
