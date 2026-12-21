@@ -73,7 +73,7 @@ and `tools/docs/sync_kit.sh` adds any that are missing.
 
 ```text
 AGENTS.md                       how agents (and new people) work in this repository
-CLAUDE.md                       imports AGENTS.md for Claude Code (§9.1)
+CLAUDE.md                       imports AGENTS.md for Claude Code (§9.1) (2.1.0)
 CHANGELOG.md                    notable changes, newest first
 SECURITY.md                     how to report a vulnerability (§13)
 .github/pull_request_template.md
@@ -83,7 +83,7 @@ SECURITY.md                     how to report a vulnerability (§13)
 .claude/skills/factory*/        the station skills (2.1.0, §9.10)
 .agents/skills/factory*/        identical copies for other Agent Skills tools (2.1.0)
 .claude/settings.json           the guard hooks and permission rules (2.1.0, §9.9)
-tools/docs/                     check_docs.py, factory.py, sync_kit.sh, hooks/, their tests
+tools/docs/                     check_docs.py, factory.py, sync_kit.sh, hooks/, their tests (2.1.0)
 api/                            generated API contracts (OpenAPI), committed (§11)
 contracts/                      data contracts (ODCS) (§11)
 verification/                   formal models, proofs and their assumptions (§19)
@@ -131,7 +131,7 @@ docs/
 Notes:
 
 - **Review** is the longest time between two reviews while the document is in a live state (approved, implemented
-  or active). Records of the past (PR/FAQs, RFCs, ADRs, postmortems, results, work items) are never reviewed; they
+  or active). Records of the past (PR/FAQs, RFCs, ADRs, postmortems, results, work items *(2.1.0)*) are never reviewed; they
   are superseded.
 - **`<kind>`** for guides is one of `tutorials`, `how-to`, `reference`, `explanation`.
 - In a spec folder only `spec.md` carries front matter and an ID. `plan.md` and `tasks.md` belong to it.
@@ -182,7 +182,7 @@ links: [RFC-0002, ADR-0005]
 | `created` | always | ISO date |
 | `last_reviewed` | always | ISO date of the last check that the content is still true |
 | `review_by` | types with a review period, when live | ISO date; at most the review period after `last_reviewed` |
-| `assurance_level` | `spec`, `rfc`, `architecture`, `threat-model`, `agent`, `work-item` | `AL0` to `AL4` (§7): the highest level of anything the document governs |
+| `assurance_level` | `spec`, `rfc`, `architecture`, `threat-model`, `agent`, `work-item` *(2.1.0)* | `AL0` to `AL4` (§7): the highest level of anything the document governs |
 | `components` | optional | the components the document covers, named as in the architecture description |
 | `approved_by`, `approved_on` | `prfaq` accepted, `spec` approved or later, `rfc` accepted | the person who approved and the date |
 | `decision_makers`, `approved_on` | `adr` accepted | the people who made the decision (MADR 4.0's `decision-makers`, written with an underscore here) and the decision date (MADR's `date`); also `consulted`, `informed` |
@@ -286,7 +286,7 @@ The level also sets the release gate (§12), the security catalogue (§13) and t
 | A customer-visible incident | postmortem within five working days; a test or eval case that reproduces it | `incident` |
 | A finished milestone | results doc with measured numbers | `milestone` |
 
-An AL0 exploration is the change kind `spike`.
+An AL0 exploration is the change kind `spike`. *(2.1.0)*
 
 ## 8. Statuses, approval and separation of duties
 
@@ -531,13 +531,13 @@ The kit is the set of files that is identical in every repository:
 | `tools/docs/check_docs.py`, `tools/docs/test_check_docs.py` | the document checker and its tests |
 | `tools/docs/docslib.py`, `tools/docs/factory.py`, `tools/docs/test_factory.py` *(2.1.0)* | the shared model, the factory CLI (IDs, routes, board, claims, gates, handovers, approvals) and its tests |
 | `tools/docs/hooks/guard.py` *(2.1.0)* | the guard hooks (§9.9) |
-| `tools/docs/sync_kit.sh`, `tools/docs/sync_kit.py` | copies the kit into another repository |
+| `tools/docs/sync_kit.sh`, `tools/docs/sync_kit.py` *(2.1.0)* | copies the kit into another repository |
 | `.claude/skills/factory*/`, `.agents/skills/factory*/` *(2.1.0)* | the station skills (§9.10), for Claude Code and for other Agent Skills tools |
 | `.markdownlint-cli2.jsonc` | Markdown style rules |
 | `.github/pull_request_template.md` | the pull request checklist |
 
 `sync_kit.sh` overwrites only kit-owned files, and only when the target's copy still carries the kit-owned marker.
-It creates the repository-specific files (`AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `SECURITY.md`, `docs/README.md`,
+It creates the repository-specific files (`AGENTS.md`, `CLAUDE.md` *(2.1.0)*, `CHANGELOG.md`, `SECURITY.md` *(2.1.0)*, `docs/README.md`,
 `.pre-commit-config.yaml`, `.github/workflows/docs.yml`, folder `README.md` files) from `docs/templates/repo/` only
 when they are missing, removes the kit-owned marker line from them as it creates them, and never overwrites them.
 *(2.1.0)* In its default `kit` mode it also installs the skills and merges the guard hooks into
