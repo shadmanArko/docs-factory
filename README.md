@@ -70,6 +70,34 @@ approval record, so protect `main` with required reviews.
 
 ## Install
 
+### Easiest: paste one prompt into Claude Code (one-time, about two minutes)
+
+Open Claude Code in any folder, and paste the prompt below. The link is the real repository, so there is nothing to
+edit. Claude Code installs the plugin on your own machine only and guides you if it needs a GitHub sign-in.
+
+```text
+Install the docs-factory plugin for me, on this computer only (user scope). Repository:
+https://github.com/shadmanArko/docs-factory
+
+Do these steps in order and check each one before the next:
+1. Run: claude plugin marketplace add shadmanArko/docs-factory
+   If that fails, retry with the full https link above. If GitHub asks for a sign-in, run `gh auth login`
+   (install the GitHub CLI first if it is missing) and guide me through it step by step.
+2. Run: claude plugin install factory@docs-factory --scope user
+3. Run: claude plugin list, and confirm that factory@docs-factory is enabled.
+4. Check python3 --version. The factory tools need Python 3.10 or newer. If mine is older, tell me how to
+   install a newer one for my system, but do not change anything else.
+5. Tell me to type /reload-plugins (or restart Claude Code), then to try /factory:next.
+
+Rules: install only the plugin. Do not edit any project files, do not run any "factory.py approve" command, and
+explain any problem in plain words with the exact fix.
+```
+
+After that, open Claude Code inside your project and type `/factory:init` once (only if the project does not use
+the kit yet), then `/factory:next` at the start of every session.
+
+### Manual commands (the same thing, without the prompt)
+
 **Plugin (one developer, any repository):**
 
 ```text
